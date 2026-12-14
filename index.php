@@ -18,6 +18,7 @@ $config = [
     'SUBJECT' => getenv('SUBJECT') ?: $_POST['SUBJECT'] ?? $_GET['SUBJECT'] ?? 'Post to email',
     'REDIRECT' => getenv('REDIRECT') ?: $_POST['REDIRECT'] ?? $_GET['REDIRECT'] ?? $_SERVER['HTTP_REFERER'] ?? '',
     'HONEYPOT' => getenv('HONEYPOT') ?: $_POST['HONEYPOT'] ?? $_GET['HONEYPOT'] ?? '',
+    'DEBUG' => getenv('DEBUG'),
 ];
 
 $required = ['ALLOW_ORIGIN', 'DSN', 'SENDER', 'RECIPIENT'];
@@ -72,32 +73,38 @@ try {
     exit("REPLY_TO '{$config['REPLY_TO']}' is not a valid/supported address");
 }
 
-// request is valid
-echo 'OK';
+$data = array_diff_key($_POST, $config, [$config['HONEYPOT'] => true, $config['DEBUG'] => true]);
+// requests without (non-config/-honeypot) body are considered tests
+// and can be used to test or healthcheck;
+// no email will be sent
+if ($data) {
+    try {
+        ob_start();
+        include __DIR__.'/templates/plain.php';
+        $plain = ob_get_clean();
 
-$data = array_diff_key($_POST, $config, [$config['HONEYPOT'] => true]);
-if (!$data) {
-    // requests without (non-config/-honeypot) body are considered tests
-    // and can be used to test or healthcheck;
-    // no email will be sent
-    exit;
+        ob_start();
+        include __DIR__.'/templates/html.php';
+        $html = ob_get_clean();
+
+        $email = (new Email())
+            ->from($sender)
+            ->to($recipient)
+            ->replyTo($replyTo)
+            ->subject($config['SUBJECT'])
+            ->text($plain)
+            ->html($html);
+
+        $mailer = new Mailer($transport);
+        $mailer->send($email);
+    } catch (\Exception $e) {
+        http_response_code(500);
+        if ($config['DEBUG']) {
+            throw $e;
+        } else {
+            exit('Internal server error');
+        }
+    }
 }
 
-ob_start();
-include __DIR__.'/templates/plain.php';
-$plain = ob_get_clean();
-
-ob_start();
-include __DIR__.'/templates/html.php';
-$html = ob_get_clean();
-
-$email = (new Email())
-    ->from($sender)
-    ->to($recipient)
-    ->replyTo($replyTo)
-    ->subject($config['SUBJECT'])
-    ->text($plain)
-    ->html($html);
-
-$mailer = new Mailer($transport);
-$mailer->send($email);
+exit('OK');
