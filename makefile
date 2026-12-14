@@ -46,3 +46,13 @@ test:
 	test "$$RESPONSE_3" = "Missing config for 'DSN'" &&\
 	test "$$RESPONSE_4A" = "OK" &&\
 	test "$$RESPONSE_4B" = "Spam detected"
+
+composer_update:
+	docker image rm -f matthiasmullie/post-to-email;\
+	echo '{}' > composer.lock;\
+	docker build -t matthiasmullie/post-to-email .;\
+	docker run -v $$(pwd):/var/www/html matthiasmullie/post-to-email composer update
+
+serve:
+	docker build -t matthiasmullie/post-to-email .
+	docker run --rm -v $$(pwd):/var/www/html -p 80:80 -e DEBUG=1 -e ALLOW_ORIGIN="*" matthiasmullie/post-to-email
