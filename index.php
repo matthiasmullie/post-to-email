@@ -100,7 +100,7 @@ if ($data) {
     } catch (\Exception $e) {
         http_response_code(500);
         if ($config['DEBUG']) {
-            throw $e;
+            exit($e->getMessage() . "\n" . $e->getTraceAsString());
         } else {
             exit('Internal server error');
         }

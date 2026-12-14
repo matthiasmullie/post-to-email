@@ -14,7 +14,31 @@
     ],
     "require": {
         "php": "^8.0",
-        "symfony/mailer": "^6.0",
-        "symfony/google-mailer": "^6.0"
+        "symfony/mailer": "^8.0",
+        "symfony/aha-send-mailer": "^8.0",
+        "symfony/amazon-mailer": "^8.0",
+        "symfony/azure-mailer": "^8.0",
+        "symfony/brevo-mailer": "^8.0",
+        "symfony/cloudflare-mailer": "^8.0",
+        "symfony/google-mailer": "^8.0",
+        "symfony/infobip-mailer": "^8.0",
+        "symfony/mail-pace-mailer": "^8.0",
+        "symfony/mail-kite-mailer": "^8.0",
+        "symfony/mailchimp-mailer": "^8.0",
+        "symfony/mailer-send-mailer": "^8.0",
+        "symfony/mailgun-mailer": "^8.0",
+        "symfony/mailjet-mailer": "^8.0",
+        "symfony/mailomat-mailer": "^8.0",
+        "symfony/mailtrap-mailer": "^8.0",
+        "symfony/microsoft-graph-mailer": "^8.0",
+        "symfony/postal-mailer": "^8.0",
+        "symfony/postmark-mailer": "^8.0",
+        "symfony/puffer-post-mailer": "^8.0",
+        "symfony/resend-mailer": "^8.0",
+        "symfony/scaleway-mailer": "^8.0",
+        "symfony/sendgrid-mailer": "^8.0",
+        "symfony/sweego-mailer": "^8.0",
+        "symfony/turbo-smtp-mailer": "^8.0",
+        "symfony/zoho-cpaas-mailer": "^8.0"
     }
 }
