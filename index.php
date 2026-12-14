@@ -7,6 +7,8 @@ use Symfony\Component\Mime\Email;
 
 require __DIR__ . '/vendor/autoload.php';
 
+set_time_limit( 0 );
+
 $config = [
     'ALLOW_ORIGIN' => getenv('ALLOW_ORIGIN'),
     'DSN' => getenv('DSN') ?: $_POST['DSN'] ?? $_GET['DSN'] ?? '',
