@@ -56,3 +56,12 @@ composer_update:
 serve:
 	docker build -t matthiasmullie/post-to-email .
 	docker run --rm -v $$(pwd):/var/www/html -p 80:80 -e DEBUG=1 -e ALLOW_ORIGIN="*" matthiasmullie/post-to-email
+
+mail:
+	curl -s \
+		-d DSN=smtp%3A%2F%2Fuser%3Apass%40smtp.example.com%3Aport \
+		-d SENDER=test%40example.com \
+		-d RECIPIENT=post-to-email%40mullie.eu \
+		-d SUBJECT=Test \
+		-d content=Test \
+		http://localhost:80
